@@ -88,8 +88,6 @@ def main():
 
     for m in meta:
         n = m['n']
-        if n >= 78:          # Juz Amma ships inline in index.html
-            continue
         payload = {'n': n, 'name': m['name'], 'b': '' if n in (1, 9) else basm, 'a': texts[n]}
         (out / ('q-%03d.json' % n)).write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')))
 
@@ -134,7 +132,7 @@ def main():
     (out / 'kfgqpc-hafs-3.0.woff').write_bytes(font)
 
     print('wrote %d surah files, %d tafsir files, font %d bytes, tafsir sha %s'
-          % (len([m for m in meta if m['n'] < 78]), len(taf_files), len(font), h.hexdigest()))
+          % (len(meta), len(taf_files), len(font), h.hexdigest()))
 
 
 if __name__ == '__main__':
