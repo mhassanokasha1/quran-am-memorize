@@ -53,12 +53,27 @@
 .tafsir-src{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.7}
 .tafsir-src a{color:var(--teal)}
 #surah-state,#net-state{margin:0 0 10px}
+.tabs.five{gap:2px}
+.tabs.five button{font-size:clamp(10.5px,2.9vw,14px);line-height:1.2;padding:5px 2px;min-width:0}
+.read-list{display:grid;gap:10px}
+.read-ayah{border:1px solid #d5e7dd;background:linear-gradient(165deg,#f6faf7,#eaf4ef);border-radius:18px;padding:12px}
+.read-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.read-num{font-size:13px;font-weight:800;color:var(--teal);background:#e8f3ec;border-radius:999px;padding:3px 10px}
+.read-verse{font-family:'KFGQPC Hafs',Amiri,serif;font-size:clamp(26px,6.4vw,34px);line-height:2.1;margin:0;text-align:center}
+.read-bism{font-family:'KFGQPC Hafs',Amiri,serif;font-size:26px;text-align:center;color:var(--teal);margin:0 0 8px}
+.read-ayah .tafsir-panel{margin-top:10px}
+#read-tab{order:-1}
+[data-theme=kids] #learn-tab{order:0}
+[data-theme=kids] #progress-tab{order:1}
+[data-theme=kids] #read-tab{order:2}
+[data-theme=kids] #hadith-tab{order:3}
+[data-theme=kids] #adhkar-tab{order:4}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header><div class="brand" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 10c-4-3-8-4-12-3v17c4-1 8 0 12 3 4-3 8-4 12-3V7c-4-1-8 0-12 3Zm0 0v17M9 13l3 1m11-1-3 1M9 17l3 1m11-1-3 1"/></svg></div><div class="header-title"><h1>نور الحفظ</h1><p class="sub">القرآن كامل للأطفال · نسخة تجريبية</p></div><button id="theme" class="theme-toggle" type="button" aria-pressed="false" aria-label="وضع الأطفال"><span class="toggle-icon" aria-hidden="true"><svg id="theme-balloon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path fill="#ffd38e" d="M18 9c0 4.1-2.7 6.9-6 6.9S6 13.1 6 9a6 6 0 0 1 12 0Z"/><path d="m12 16-1 2h2l-1-2Zm0 2c2 1.8 0 2.6 .5 4M9 9a3 3 0 0 1 2-2.8"/></svg><svg id="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span id="theme-label">أطفال</span></button></header>
-<nav class="tabs four" aria-label="أقسام التطبيق"><button id="learn-tab" aria-pressed="true" aria-controls="learn">الحفظ</button><button id="progress-tab" aria-pressed="false" aria-controls="progress">متابعة الحفظ</button><button id="hadith-tab" aria-pressed="false" aria-controls="hadith">أحاديث</button><button id="adhkar-tab" aria-pressed="false" aria-controls="adhkar">أذكار</button></nav>
+<nav class="tabs five" aria-label="أقسام التطبيق"><button id="learn-tab" aria-pressed="true" aria-controls="learn">الحفظ</button><button id="read-tab" aria-pressed="false" aria-controls="read">القرآن</button><button id="progress-tab" aria-pressed="false" aria-controls="progress">متابعة الحفظ</button><button id="hadith-tab" aria-pressed="false" aria-controls="hadith">أحاديث</button><button id="adhkar-tab" aria-pressed="false" aria-controls="adhkar">أذكار</button></nav>
 <noscript>فعّل JavaScript لاستخدام التطبيق.</noscript>
 <section id="learn" aria-label="الحفظ">
 <section class="study-intro" aria-labelledby="goal-title"><div class="study-top"><h2 id="goal-title">هدف النهارده</h2><select id="goal-target" aria-label="عدد الآيات في الهدف اليومي"><option value="1">آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option></select></div><div class="goalline"><p class="goal-count" id="goal-count" aria-live="polite"></p><p class="goal-small" id="goal-day"></p></div><progress id="goal-progress" class="goal-progress" max="1" value="0" aria-label="تقدم الهدف اليومي"></progress><p id="goal-won" class="goal-won" hidden>أحسنت! كسبت نجمة النهارده.</p></section>
@@ -74,6 +89,7 @@
 <ul id="surah-progress" class="surahrows"></ul></section>
 <section id="hadith" hidden aria-labelledby="hadith-title"><div class="ref-head"><h2 id="hadith-title">مكتبة الأحاديث</h2><p>أحاديث مختارة من صحيح البخاري وصحيح مسلم وجامع الترمذي. لكل حديث النص دون الإسناد، مع المرجع والدرجة. المصدر: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Sunnah.com</a>.</p></div><div id="hadith-filters" role="group" aria-label="أقسام الأحاديث" class="ref-groups"></div><p id="hadith-count" class="ref-count" aria-live="polite"></p><div id="hadith-cards" class="ref-cards"></div></section>
 <section id="adhkar" hidden aria-labelledby="adhkar-title"><div class="ref-head"><h2 id="adhkar-title">أذكار يومي</h2><p>مختارات ثابتة للمواقف اليومية. نص الذكر من الرواية الموضّحة تحته، بدون إعادة صياغة. المصادر: الصحيحان وسنن أبي داود، من <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Sunnah.com</a>.</p></div><div id="adhkar-filters" role="group" aria-label="أقسام الأذكار" class="ref-groups"></div><p id="adhkar-count" class="ref-count" aria-live="polite"></p><div id="adhkar-cards" class="ref-cards"></div><p class="ref-further">للقراءة والتوسّع: <a href="https://sunnah.com/hisn" target="_blank" rel="noopener noreferrer">كتاب حصن المسلم ↗</a>. المختارات هنا ليست نقلًا لكل أذكار الكتاب.</p></section>
+<section id="read" aria-label="القرآن" hidden><div class="choose"><label for="read-surah">اختار سورة</label><select id="read-surah"></select></div><p id="read-state" class="state" role="status"></p><div id="read-list" class="read-list"></div></section>
 <footer class="sources">النص والخط: <a href="https://qurancomplex.gov.sa/">مجمع الملك فهد لطباعة المصحف الشريف</a> (مصحف المدينة النبوية، رواية حفص، حزمة UthmanicHafs v3.0 وخطها). التلاوة: محمد صديق المنشاوي (المصحف المعلّم) من <a href="https://www.everyayah.com/data/Minshawy_Teacher_128kbps/">EveryAyah</a>. سماع التلاوة يحتاج إنترنت.<details><summary>مصدر النص والخط</summary><pre dir="rtl">النص: حزمة UthmanicHafs v3.0 الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة (qurancomplex.gov.sa)، منشورة عبر text.quran.ws، وبصمة الملف مثبّتة في بناء التطبيق.
 الخط: KFGQPC Hafs V3 من موقع المجمع (qurancomplex.gov.sa/files/fonts/hafs-3.0.zip).
 التفسير: التفسير الميسر، إصدار مجمع الملك فهد، عبر quranenc.com.
@@ -142,7 +158,7 @@ by('star-repeat').onclick=()=>{const k=key();echo.has(k)?echo.delete(k):echo.add
 by('star-mark').onclick=()=>by('mark').click();
 function heardVerse(k){if(!heard.has(k)){heard.add(k);saveStudy();renderStudy()}}
 let activeSection='learn';
-function switchSection(section){if(!['learn','progress','hadith','adhkar'].includes(section)||section===activeSection)return;if(activeSection==='learn'){surahScroll=window.scrollY;stopAudio();clearRecording();stopSleep();}if(activeSection==='progress')clearCertificate();if(section==='progress'){renderProgress();renderCertificate();}if(section==='learn')renderStudy();for(const id of ['learn','progress','hadith','adhkar']){by(id).hidden=id!==section;by(id+'-tab').setAttribute('aria-pressed',String(id===section))}activeSection=section;window.scrollTo(0,section==='learn'?surahScroll:0);}
+function switchSection(section){if(!['learn','read','progress','hadith','adhkar'].includes(section)||section===activeSection)return;if(activeSection==='learn'){surahScroll=window.scrollY;stopAudio();clearRecording();stopSleep();}if(activeSection==='progress')clearCertificate();if(section==='progress'){renderProgress();renderCertificate();}if(section==='learn')renderStudy();if(section==='read')renderRead();for(const id of ['learn','read','progress','hadith','adhkar']){by(id).hidden=id!==section;by(id+'-tab').setAttribute('aria-pressed',String(id===section))}activeSection=section;window.scrollTo(0,section==='learn'?surahScroll:0);}
 by('hadith-tab').onclick=()=>switchSection('hadith');by('adhkar-tab').onclick=()=>switchSection('adhkar');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeSection==='learn')renderDaily()});
 /* Exact source excerpts, metadata and links. */
@@ -198,6 +214,51 @@ async function renderTafsir(){const box=by('tafsir-panel'),out=by('tafsir-text')
 by('tafsir-toggle').onclick=()=>{tafsirOpen=!tafsirOpen;renderTafsir()};
 const pickEl=by('tafsir-pick');if(pickEl)pickEl.onchange=e=>{try{localStorage.setItem(tafsirPref,e.target.value)}catch{}renderTafsir()};
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+
+/* ---- Reading tab (قرآن): read + tafsir only, no memorisation controls ---- */
+let readSid = 1;
+const readSel = by('read-surah');
+const readState = (m = '', e = false) => { const el = by('read-state'); if (!el) return; el.textContent = m; el.classList.toggle('err', e); };
+(function fillRead() {
+  const g1 = document.createElement('optgroup'), g2 = document.createElement('optgroup');
+  g1.label = 'جزء عمّ'; g2.label = 'بقية القرآن';
+  for (const d of data) (d.n >= 78 ? g1 : g2).append(new Option('سورة ' + d.name, d.n));
+  readSel.append(g1, g2); readSel.value = '1';
+})();
+async function renderRead() {
+  const d = data.find(x => x.n === readSid), list = by('read-list');
+  if (!d || !list) return;
+  list.replaceChildren(); readState('');
+  if (!d.a) {
+    readState('بنحمّل سورة ' + d.name + '…');
+    try { await ensureSurah(d.n); readState(''); }
+    catch (e) { readState(navigator.onLine ? 'السورة ما اتحمّلتش. جرّب تاني.' : 'السورة مش متحمّلة على الجهاز. اتصل بالنت مرة واحدة.', true); return; }
+  }
+  if (d.b) { const b = document.createElement('p'); b.className = 'read-bism'; b.textContent = d.b; list.append(b); }
+  d.a.forEach((text, i) => {
+    const card = document.createElement('article'); card.className = 'read-ayah';
+    const head = document.createElement('div'); head.className = 'read-head';
+    const num = document.createElement('span'); num.className = 'read-num'; num.textContent = 'آية ' + ar(i + 1);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn tafsir-toggle'; btn.textContent = 'التفسير'; btn.setAttribute('aria-expanded', 'false');
+    const body = document.createElement('p'); body.className = 'read-verse'; body.textContent = text;
+    const panel = document.createElement('div'); panel.className = 'tafsir-panel'; panel.hidden = true;
+    const tp = document.createElement('p'); panel.append(tp);
+    btn.onclick = async () => {
+      const open = panel.hidden;
+      panel.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (!open) return;
+      tp.textContent = 'بنحمّل التفسير…';
+      try {
+        if (!tafsirManifest) tafsirManifest = await fetchJSON('tafsir.json');
+        const arr = await tafsirFor(d.n);
+        tp.textContent = arr[i] || 'التفسير مش متاح للآية دي.';
+      } catch (e) { tp.textContent = navigator.onLine ? 'التفسير ما اتحمّلش. جرّب تاني.' : 'التفسير مش متحمّل على الجهاز. الاتنين محتاجين نت مرة واحدة.'; }
+    };
+    head.append(num, btn); card.append(head, body, panel); list.append(card);
+  });
+}
+readSel.onchange = e => { readSid = Number(e.target.value); renderRead(); };
+by('read-tab').onclick = () => switchSection('read');
 
 render();
 if(!current().a)openSurah(sid,ai);
