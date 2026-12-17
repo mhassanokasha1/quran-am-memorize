@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "default": "muyassar",
+ "providers": [
+  {
+   "id": "muyassar",
+   "name": "التفسير الميسر",
+   "publisher": "مجمع الملك فهد لطباعة المصحف الشريف بالمدينة",
+   "source_url": "https://quranenc.com/api/v1/translation/sura/arabic_moyassar/{surah}",
+   "edition_page": "https://quranenc.com/ar/browse/arabic_moyassar",
+   "fetched_at": "2026-12-17",
+   "ayahs": 6236,
+   "files": 114,
+   "sha256": "86d58d0b25e269069f2901659531b0def7a2870ea34d388cfaae408c93e35e92",
+   "path": "t-{surah3}.json"
+  }
+ ]
+}
