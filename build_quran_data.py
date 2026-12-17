@@ -25,7 +25,7 @@ FONT_SHA = '0ad10c288ee500cf25b4d6542966f2b36807272c6cf836c65218d32818585775'
 TAFSIR_URL = 'https://quranenc.com/api/v1/translation/sura/arabic_moyassar/{surah}'
 TAFSIR_SHA = '86d58d0b25e269069f2901659531b0def7a2870ea34d388cfaae408c93e35e92'
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 
 
 def get(url, timeout=90):
