@@ -27,3 +27,4 @@ jobs:
             git commit -m "Build Quran text, tafsir and font from pinned sources"
             git push
           fi
+# run 1
