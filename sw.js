@@ -1,4 +1,4 @@
-const CACHE = 'noor-hifz-v5-11';
+const CACHE = 'noor-quran-v6-01';
 const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
 
 self.addEventListener('install', e => {
@@ -18,15 +18,13 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
 
   if (e.request.mode === 'navigate') {
+    // Network first so a new version shows up immediately, cache as the offline fallback.
     e.respondWith(
-      caches.match('./index.html').then(hit => {
-        const fresh = fetch(e.request).then(r => {
-          const copy = r.clone();
-          caches.open(CACHE).then(c => c.put('./index.html', copy));
-          return r;
-        }).catch(() => hit);
-        return hit || fresh;
-      })
+      fetch(e.request).then(r => {
+        const copy = r.clone();
+        caches.open(CACHE).then(c => c.put('./index.html', copy));
+        return r;
+      }).catch(() => caches.match('./index.html').then(hit => hit || caches.match('./')))
     );
     return;
   }
