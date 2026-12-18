@@ -757,7 +757,7 @@ if(!current().a)openSurah(sid,ai);
       line=(d.name?d.name+' · ':'')+'حفظ '+arNum(d.ayahs)+' آية';
       if(d.medals&&!d.surahs.length)line+=' · '+arNum(d.medals)+' ميدالية';
     }else{
-      line='اكتب اسمك واحفظ أول آية، وشهادتك تطلع باسمك ومقدار حفظك.';
+      line='احفظ أول آية، ويطلع اسمك على شهادتك.';
     }
     if(why)why.textContent=line;
     if(btn)btn.textContent=d.ayahs>0?'شهادتي':'ابدأ شهادتك';
