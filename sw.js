@@ -1,4 +1,4 @@
-const CACHE = 'noor-hifz-v5-10';
+const CACHE = 'noor-hifz-v5-11';
 const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
 
 self.addEventListener('install', e => {
