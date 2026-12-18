@@ -67,7 +67,7 @@
 .tafsir-src a{color:var(--teal)}
 #surah-state,#net-state{margin:0 0 10px}
 .tabs.five{gap:2px}
-.tabs.five button{font-size:clamp(10.5px,2.9vw,14px);line-height:1.2;padding:5px 2px;min-width:0}.tabs.six{gap:2px}.tabs.six button{font-size:clamp(9.5px,2.55vw,13px);line-height:1.15;padding:5px 1px;min-width:0}#qibla-tab{order:9}.qibla-wrap{display:grid;justify-items:center;gap:12px;padding:6px 0 10px}.compass{position:relative;width:230px;height:230px;border-radius:50%;background:var(--pale);border:2px solid var(--rule)}.compass .ring{position:absolute;inset:10px;border-radius:50%;border:1px dashed var(--rule)}.compass .n{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:800;font-size:13px;color:var(--teal)}.compass .needle{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:92px solid var(--teal);transition:transform .18s linear}.compass .hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--teal)}.qibla-deg{font-weight:800;font-size:16px;color:var(--ink);text-align:center;margin:0}.qibla-msg{margin:0;font-size:13px;line-height:1.9;color:var(--muted);text-align:center;max-width:34ch}.qibla-btn{min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:750;font-size:15px}.qibla-btn[hidden]{display:none}/* شهادة الحفظ: كارت بارز في تاب الحفظ */
+.tabs.five button{font-size:clamp(10.5px,2.9vw,14px);line-height:1.2;padding:5px 2px;min-width:0}.tabs.six{gap:2px}.tabs.six button{font-size:clamp(9.5px,2.55vw,13px);line-height:1.15;padding:5px 1px;min-width:0}#qibla-tab{order:9}.qibla-wrap{display:grid;justify-items:center;gap:12px;padding:6px 0 10px}.compass{position:relative;width:230px;height:230px;border-radius:50%;background:var(--pale);border:2px solid var(--rule)}.compass .ring{position:absolute;inset:10px;border-radius:50%;border:1px dashed var(--rule)}.compass{--rose:0deg}.compass .rose{position:absolute;inset:0;transform:rotate(var(--rose));transition:transform .18s linear;will-change:transform}.compass .rose .n{position:absolute;top:6px;left:50%;transform:translateX(-50%) rotate(calc(-1 * var(--rose)));font-weight:800;font-size:13px;color:var(--teal)}.compass.dragging .rose,.compass.dragging .needle{transition:none}.compass.draggable{cursor:grab;touch-action:none}.compass.draggable:active{cursor:grabbing}.compass .needle{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:92px solid var(--teal);transition:transform .18s linear}.compass .hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--teal)}.qibla-deg{font-weight:800;font-size:16px;color:var(--ink);text-align:center;margin:0}.qibla-msg{margin:0;font-size:13px;line-height:1.9;color:var(--muted);text-align:center;max-width:34ch}.qibla-btn{min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:750;font-size:15px}.qibla-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.qibla-btn.alt{background:transparent;border:1.5px solid var(--teal);color:var(--teal)}.qibla-help{max-width:34ch;font-size:12.5px;line-height:1.85;color:var(--muted);border:1px dashed var(--rule);border-radius:14px;padding:10px 12px;text-align:start}.qibla-help summary{cursor:pointer;font-weight:750;color:var(--teal)}.qibla-help ol{margin:8px 0 6px;padding-inline-start:18px}.qibla-help li{margin:0 0 5px}.qibla-help p{margin:0}[data-dark="1"] .qibla-help{border-color:#2b3f3e}[data-dark="1"][data-theme=kids] .qibla-help{border-color:#3a3268}.qibla-btn[hidden]{display:none}/* شهادة الحفظ: كارت بارز في تاب الحفظ */
 .cert-block{margin:0 0 14px;padding:0;border:0;background:none}
 .cert-block[hidden]{display:none}
 .cert-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;border:1px solid #e2c98a;background:linear-gradient(135deg,#fffaf0,#fdf2dc 58%,#eaf4ef);box-shadow:0 3px 0 #efe2c4,0 8px 20px #7a5c2018;overflow:hidden;animation:certIn .5s cubic-bezier(.2,.9,.3,1.05) both}
@@ -298,7 +298,7 @@ html[data-dark="1"]{background:#0c1414}
 <section id="adhkar" hidden aria-labelledby="adhkar-title"><div class="ref-head"><h2 id="adhkar-title">أذكار يومي</h2><p>مختارات ثابتة للمواقف اليومية. نص الذكر من الرواية الموضّحة تحته، بدون إعادة صياغة. المصادر: الصحيحان وسنن أبي داود، من <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Sunnah.com</a>.</p></div><div id="adhkar-filters" role="group" aria-label="أقسام الأذكار" class="ref-groups"></div><p id="adhkar-count" class="ref-count" aria-live="polite"></p><div id="adhkar-cards" class="ref-cards"></div><p class="ref-further">للقراءة والتوسّع: <a href="https://sunnah.com/hisn" target="_blank" rel="noopener noreferrer">كتاب حصن المسلم ↗</a>. المختارات هنا ليست نقلًا لكل أذكار الكتاب.</p></section>
 <section id="read" aria-label="القرآن" hidden><div class="choose"><label for="read-surah">اختار سورة</label><select id="read-surah"></select></div><p id="read-state" class="state" role="status"></p><div id="read-list" class="read-list"></div></section>
 <section id="prayer" hidden aria-labelledby="prayer-title"><div class="ref-head"><h2 id="prayer-title">مواقيت الصلاة</h2><p>بنحسب المواقيت على جهازك من موقعك، من غير إنترنت. اختار طريقة الحساب اللي بتتبعها، وبتفضل محفوظة.</p></div><div class="pt-card"><div class="pt-next"><span class="lbl">الصلاة الجاية</span><span class="nm" id="pt-next-name">—</span><span class="cd" id="pt-next-cd">—</span></div><ul class="pt-list" id="pt-list"></ul><div class="pt-meta"><p id="pt-place">الموقع: بنجهّز…</p><p id="pt-method">طريقة الحساب: بنجهّز…</p></div><div class="choose" style="margin:12px 0 0"><label for="pt-method-select">اختار طريقة الحساب</label><select id="pt-method-select"></select></div><p class="pt-hint"><svg class="pt-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.6V13l2.4 1.7M5.2 4.6 3 6.8M18.8 4.6 21 6.8M4.4 20.4 6 22M19.6 20.4 18 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>اضبط المنبه عشان تصحى الفجر.</span></p><button class="qibla-btn" id="pt-locate" type="button">حدّد موقعي من جديد</button></div></section>
-<section id="qibla" hidden aria-labelledby="qibla-title"><div class="ref-head"><h2 id="qibla-title">اتجاه القبلة</h2><p>بنحسب اتجاه الكعبة من موقعك، وبنستخدم بوصلة الموبايل لو موجودة.</p></div><div class="qibla-wrap"><div class="compass" role="img" aria-label="بوصلة اتجاه القبلة"><span class="n">ش</span><span class="ring"></span><span class="needle" id="qibla-needle"></span><span class="hub"></span></div><p class="qibla-deg" id="qibla-deg">اتجاه القبلة هيظهر هنا</p><p class="qibla-msg" id="qibla-msg">اضغط الزرار واسمح بالموقع عشان نحدد اتجاه القبلة من مكانك.</p><button class="qibla-btn" id="qibla-start" type="button">حدّد اتجاه القبلة</button></div></section><footer class="sources">النص والخط: <a href="https://qurancomplex.gov.sa/">مجمع الملك فهد لطباعة المصحف الشريف</a> (مصحف المدينة النبوية، رواية حفص، حزمة UthmanicHafs v3.0 وخطها). التلاوة: محمد صديق المنشاوي (المصحف المعلّم) من <a href="https://www.everyayah.com/data/Minshawy_Teacher_128kbps/">EveryAyah</a>. سماع التلاوة يحتاج إنترنت.<details><summary>مصدر النص والخط</summary><pre dir="rtl">النص: حزمة UthmanicHafs v3.0 الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة (qurancomplex.gov.sa)، منشورة عبر text.quran.ws، وبصمة الملف مثبّتة في بناء التطبيق.
+<section id="qibla" hidden aria-labelledby="qibla-title"><div class="ref-head"><h2 id="qibla-title">اتجاه القبلة</h2><p>بنحسب اتجاه الكعبة من موقعك، وبنستخدم بوصلة الموبايل لو موجودة.</p></div><div class="qibla-wrap"><div class="compass" id="qibla-compass" role="img" aria-label="بوصلة اتجاه القبلة"><span class="ring"></span><span class="rose" id="qibla-rose"><span class="n">ش</span></span><span class="needle" id="qibla-needle"></span><span class="hub"></span></div><p class="qibla-deg" id="qibla-deg">اتجاه القبلة هيظهر هنا</p><p class="qibla-msg" id="qibla-msg">اضغط الزرار واسمح بالموقع عشان نحدد اتجاه القبلة من مكانك.</p><div class="qibla-actions"><button class="qibla-btn" id="qibla-start" type="button">حدّد اتجاه القبلة</button><button class="qibla-btn alt" id="qibla-compass-btn" type="button" hidden>فعّل البوصلة</button></div><details class="qibla-help" id="qibla-help" hidden><summary>إزاي أشغّل البوصلة من إعدادات الموبايل؟</summary><ol><li>افتح إعدادات الأيفون ← تطبيقات ← Safari ← «الحركة والتوجيه» (Motion &amp; Orientation Access) وخلّيها مفعّلة.</li><li>لو بتستخدم Chrome: إعدادات الأيفون ← Chrome ← «الحركة والتوجيه».</li><li>ارجع للصفحة، اعمل تحديث، واضغط «فعّل البوصلة» تاني واسمح.</li></ol><p>ولو الإذن مش راضي يشتغل: لفّ الدايرة بإيدك لحد ما حرف «ش» يبقى في اتجاه الشمال، والسهم هيوريك القبلة.</p></details></div></div></section><footer class="sources">النص والخط: <a href="https://qurancomplex.gov.sa/">مجمع الملك فهد لطباعة المصحف الشريف</a> (مصحف المدينة النبوية، رواية حفص، حزمة UthmanicHafs v3.0 وخطها). التلاوة: محمد صديق المنشاوي (المصحف المعلّم) من <a href="https://www.everyayah.com/data/Minshawy_Teacher_128kbps/">EveryAyah</a>. سماع التلاوة يحتاج إنترنت.<details><summary>مصدر النص والخط</summary><pre dir="rtl">النص: حزمة UthmanicHafs v3.0 الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة (qurancomplex.gov.sa)، منشورة عبر text.quran.ws، وبصمة الملف مثبّتة في بناء التطبيق.
 الخط: KFGQPC Hafs V3 من موقع المجمع (qurancomplex.gov.sa/files/fonts/hafs-3.0.zip).
 التفسير: التفسير الميسر، إصدار مجمع الملك فهد، عبر quranenc.com.
 التلاوة: محمد صديق المنشاوي (المصحف المعلّم) من EveryAyah.</pre></details><div class="footer-links"><p class="footer-dua">ادعُ لنا من قلبك. ولو حابب تدعمنا، لايك واشتراك في <a class="footer-contact footer-channel" href="https://www.youtube.com/@IslamicInfoEg" target="_blank" rel="noopener noreferrer">قناتنا على يوتيوب</a>.</p><p class="footer-dua"><a class="footer-contact" href="https://mhassanokasha1.github.io/" target="_blank" rel="noopener noreferrer">لو في ملاحظة أو مشكلة تواصل معايا ♥️</a></p></div><section class="share-card" aria-labelledby="share-title"><div class="share-text"><h2 id="share-title">شارك الموقع</h2><p>امسح الكود بكاميرا الموبايل، أو ابعت اللينك لحد يحب يحفظ.</p></div><div class="share-qr"><svg class="qr-svg" viewBox="0 0 41 41" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="كود QR لموقع نور القرآن"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1H4zM13 4h2v1H13zM16 4h1v1H16zM23 4h1v1H23zM27 4h1v1H27zM30 4h7v1H30zM4 5h1v1H4zM10 5h1v1H10zM14 5h1v1H14zM19 5h1v1H19zM22 5h1v1H22zM24 5h3v1H24zM30 5h1v1H30zM36 5h1v1H36zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h2v1H12zM18 6h1v1H18zM25 6h4v1H25zM30 6h1v1H30zM32 6h3v1H32zM36 6h1v1H36zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h1v1H12zM14 7h3v1H14zM19 7h1v1H19zM22 7h1v1H22zM26 7h1v1H26zM28 7h1v1H28zM30 7h1v1H30zM32 7h3v1H32zM36 7h1v1H36zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h1v1H12zM15 8h6v1H15zM24 8h2v1H24zM27 8h1v1H27zM30 8h1v1H30zM32 8h3v1H32zM36 8h1v1H36zM4 9h1v1H4zM10 9h1v1H10zM12 9h2v1H12zM17 9h2v1H17zM22 9h2v1H22zM25 9h1v1H25zM30 9h1v1H30zM36 9h1v1H36zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h7v1H30zM12 11h1v1H12zM14 11h2v1H14zM20 11h1v1H20zM23 11h4v1H23zM4 12h1v1H4zM6 12h5v1H6zM14 12h1v1H14zM17 12h2v1H17zM21 12h3v1H21zM26 12h1v1H26zM30 12h5v1H30zM6 13h1v1H6zM8 13h1v1H8zM12 13h3v1H12zM17 13h1v1H17zM20 13h5v1H20zM27 13h1v1H27zM30 13h2v1H30zM33 13h4v1H33zM4 14h1v1H4zM6 14h1v1H6zM8 14h1v1H8zM10 14h1v1H10zM16 14h6v1H16zM26 14h1v1H26zM29 14h2v1H29zM32 14h1v1H32zM34 14h2v1H34zM4 15h1v1H4zM9 15h1v1H9zM12 15h2v1H12zM17 15h1v1H17zM19 15h4v1H19zM25 15h5v1H25zM32 15h5v1H32zM5 16h3v1H5zM10 16h2v1H10zM14 16h3v1H14zM18 16h3v1H18zM23 16h1v1H23zM26 16h1v1H26zM28 16h2v1H28zM31 16h3v1H31zM35 16h2v1H35zM4 17h1v1H4zM6 17h1v1H6zM8 17h1v1H8zM11 17h1v1H11zM19 17h1v1H19zM21 17h2v1H21zM26 17h2v1H26zM30 17h2v1H30zM34 17h3v1H34zM5 18h2v1H5zM8 18h3v1H8zM12 18h1v1H12zM17 18h5v1H17zM24 18h1v1H24zM26 18h1v1H26zM29 18h7v1H29zM4 19h1v1H4zM6 19h3v1H6zM13 19h1v1H13zM15 19h1v1H15zM19 19h1v1H19zM22 19h4v1H22zM29 19h2v1H29zM32 19h3v1H32zM6 20h2v1H6zM10 20h2v1H10zM15 20h1v1H15zM18 20h4v1H18zM23 20h1v1H23zM26 20h2v1H26zM29 20h1v1H29zM31 20h3v1H31zM36 20h1v1H36zM4 21h1v1H4zM7 21h1v1H7zM12 21h1v1H12zM16 21h1v1H16zM20 21h1v1H20zM22 21h4v1H22zM27 21h1v1H27zM30 21h2v1H30zM33 21h2v1H33zM36 21h1v1H36zM5 22h3v1H5zM10 22h5v1H10zM16 22h4v1H16zM22 22h1v1H22zM24 22h1v1H24zM31 22h2v1H31zM34 22h1v1H34zM4 23h2v1H4zM8 23h1v1H8zM12 23h2v1H12zM15 23h2v1H15zM19 23h1v1H19zM23 23h1v1H23zM25 23h1v1H25zM28 23h2v1H28zM31 23h6v1H31zM5 24h3v1H5zM10 24h3v1H10zM14 24h1v1H14zM17 24h1v1H17zM22 24h1v1H22zM26 24h1v1H26zM28 24h2v1H28zM31 24h3v1H31zM35 24h2v1H35zM4 25h2v1H4zM8 25h1v1H8zM11 25h1v1H11zM17 25h1v1H17zM19 25h2v1H19zM23 25h1v1H23zM27 25h1v1H27zM30 25h1v1H30zM33 25h2v1H33zM36 25h1v1H36zM4 26h1v1H4zM6 26h1v1H6zM8 26h3v1H8zM13 26h2v1H13zM18 26h1v1H18zM21 26h1v1H21zM24 26h1v1H24zM26 26h1v1H26zM29 26h2v1H29zM33 26h3v1H33zM4 27h1v1H4zM7 27h1v1H7zM12 27h3v1H12zM16 27h1v1H16zM18 27h1v1H18zM20 27h1v1H20zM24 27h3v1H24zM29 27h1v1H29zM31 27h1v1H31zM33 27h4v1H33zM4 28h1v1H4zM6 28h1v1H6zM8 28h1v1H8zM10 28h1v1H10zM14 28h5v1H14zM21 28h1v1H21zM24 28h1v1H24zM26 28h8v1H26zM12 29h2v1H12zM15 29h1v1H15zM20 29h5v1H20zM28 29h1v1H28zM32 29h1v1H32zM34 29h1v1H34zM36 29h1v1H36zM4 30h7v1H4zM13 30h1v1H13zM16 30h1v1H16zM18 30h2v1H18zM21 30h1v1H21zM24 30h2v1H24zM27 30h2v1H27zM30 30h1v1H30zM32 30h1v1H32zM34 30h2v1H34zM4 31h1v1H4zM10 31h1v1H10zM12 31h1v1H12zM17 31h1v1H17zM19 31h4v1H19zM25 31h4v1H25zM32 31h4v1H32zM4 32h1v1H4zM6 32h3v1H6zM10 32h1v1H10zM12 32h4v1H12zM18 32h3v1H18zM26 32h1v1H26zM28 32h6v1H28zM36 32h1v1H36zM4 33h1v1H4zM6 33h3v1H6zM10 33h1v1H10zM12 33h2v1H12zM17 33h1v1H17zM19 33h1v1H19zM21 33h4v1H21zM26 33h1v1H26zM28 33h2v1H28zM32 33h1v1H32zM34 33h3v1H34zM4 34h1v1H4zM6 34h3v1H6zM10 34h1v1H10zM12 34h2v1H12zM15 34h3v1H15zM19 34h2v1H19zM22 34h1v1H22zM30 34h2v1H30zM4 35h1v1H4zM10 35h1v1H10zM13 35h2v1H13zM17 35h3v1H17zM23 35h1v1H23zM25 35h2v1H25zM29 35h2v1H29zM32 35h3v1H32zM4 36h7v1H4zM12 36h4v1H12zM18 36h4v1H18zM23 36h1v1H23zM26 36h1v1H26zM28 36h2v1H28zM31 36h1v1H31zM35 36h1v1H35z" fill="#0f4a3d"/></svg></div></section></footer>
@@ -538,30 +538,81 @@ if(!current().a)openSurah(sid,ai);
   function bearing(lat,lon){var r=Math.PI/180,dLon=(K_LON-lon)*r,p1=lat*r,p2=K_LAT*r;
     var y=Math.sin(dLon)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dLon);
     return (Math.atan2(y,x)*180/Math.PI+360)%360}
+  var mode='idle', hintTimer=null;
   function setMsg(t){var m=el('qibla-msg');if(m)m.textContent=t}
+  function setHelp(show){var h=el('qibla-help');if(h)h.hidden=!show}
+  function compassBtn(txt,show){var b=el('qibla-compass-btn');if(!b)return;if(txt)b.textContent=txt;b.hidden=!show}
+  function setDraggable(on){var c=el('qibla-compass');if(c)c.classList.toggle('draggable',!!on)}
   function render(){
     if(qb===null)return;
-    var n=el('qibla-needle'), d=el('qibla-deg');
-    var rot=(heading===null)?qb:((qb-heading)+360)%360;
+    var n=el('qibla-needle'), r=el('qibla-rose'), d=el('qibla-deg');
+    var hd=(heading===null)?0:heading;
+    var rot=((qb-hd)%360+360)%360;
     if(n)n.style.transform='translate(-50%,-100%) rotate('+rot.toFixed(1)+'deg)';
-    if(d)d.textContent='القبلة على '+Math.round(qb)+'° '+dirName(qb)+(heading===null?'':' · الموبايل متجه على '+Math.round(heading)+'°');
+    var c=el('qibla-compass'); if(c)c.style.setProperty('--rose',hd.toFixed(1)+'deg');
+    var t='القبلة على '+Math.round(qb)+'° '+dirName(qb);
+    if(mode==='sensor'&&heading!==null)t+=' · الموبايل متجه على '+Math.round(heading)+'°';
+    else if(mode==='manual')t+=' · الدايرة بإيدك';
+    if(d)d.textContent=t;
   }
   function onOrient(e){
+    if(mode!=='sensor')return;
     var h=null;
     if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
     else if(typeof e.alpha==='number'&&(abs||e.absolute===true))h=(360-e.alpha)%360;
     if(h===null||isNaN(h))return;
+    if(hintTimer){clearTimeout(hintTimer);hintTimer=null}
     heading=(h+360)%360; render();
   }
-  function attach(){
+  function listen(){
     if(started)return; started=true;
     window.addEventListener('deviceorientationabsolute',function(e){abs=true;onOrient(e)},true);
     window.addEventListener('deviceorientation',onOrient,true);
-    setTimeout(function(){
-      if(heading===null&&qb!==null){
-        setMsg('البوصلة مش متاحة (الإذن مرفوض أو الجهاز مش بيدعمها). اتجاه القبلة من مكانك '+Math.round(qb)+'° '+dirName(qb)+'، وجّه الموبايل من ناحية الشمال والسهم بيشاور على القبلة.');
+  }
+  function sensorOk(){
+    mode='sensor'; heading=null; listen(); setDraggable(false);
+    setMsg('البوصلة شغالة. لفّ الموبايل ببطء والسهم بيلف معاك.');
+    setHelp(false); compassBtn(null,false); render();
+    hintTimer=setTimeout(function(){
+      if(mode==='sensor'&&heading===null)fallback('الجهاز ده مش بيبعت إشارة بوصلة. لفّ الدايرة بإيدك لحد ما حرف «ش» يبقى في اتجاه الشمال، والسهم هيوريك القبلة.',false);
+    },2600);
+  }
+  function fallback(msg,showHelp){
+    if(hintTimer){clearTimeout(hintTimer);hintTimer=null}
+    mode='manual'; if(heading===null)heading=0;
+    setDraggable(true); render(); setMsg(msg); setHelp(!!showHelp);
+    compassBtn('جرّب البوصلة تاني',true);
+  }
+  function enableCompass(){
+    if(qb===null){setMsg('لازم نحدد موقعك الأول عشان نعرف اتجاه القبلة.');return}
+    if(typeof DeviceOrientationEvent==='undefined'){
+      fallback('المتصفح ده مش بيدعم بوصلة الجهاز. لفّ الدايرة بإيدك لحد ما حرف «ش» يبقى في اتجاه الشمال، والسهم هيوريك القبلة.',true);
+      return;
+    }
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      setMsg('بنسأل المتصفح إذن البوصلة…');
+      var p=null, settled=false;
+      var guard=setTimeout(function(){
+        if(settled)return; settled=true;
+        fallback('المتصفح مجاوبش على طلب الإذن. لو عندك آيفون: إعدادات ← تطبيقات ← Safari ← «الحركة والتوجيه» وفعّلها، وبعدين حدّث الصفحة وجرّب تاني. أو لفّ الدايرة بإيدك لحد ما «ش» يبقى في اتجاه الشمال.',true);
+      },5000);
+      try{ p=DeviceOrientationEvent.requestPermission() }catch(err){ p=null }
+      if(!p){
+        clearTimeout(guard);
+        fallback('المتصفح مش عايز يسأل على إذن البوصلة. جرّب تحدّث الصفحة وتحاول تاني، أو لفّ الدايرة بإيدك.',true);
+        return;
       }
-    },1800);
+      Promise.resolve(p).then(function(res){
+        if(settled)return; settled=true; clearTimeout(guard);
+        if(res==='granted'){ sensorOk(); return }
+        fallback('إذن البوصلة مرفوض، فالسهم مش هيلف لوحده. فعّل «الحركة والتوجيه» من إعدادات الأيفون (تحت Safari) وبعدين اضغط «جرّب البوصلة تاني». أو لفّ الدايرة بإيدك لحد ما «ش» يبقى في اتجاه الشمال.',true);
+      }).catch(function(){
+        if(settled)return; settled=true; clearTimeout(guard);
+        fallback('الإذن ما اتدّاش. لو الإعداد مقفول: إعدادات الأيفون ← تطبيقات ← Safari ← «الحركة والتوجيه» وفعّلها، وبعدين جرّب تاني. أو لفّ الدايرة بإيدك.',true);
+      });
+      return;
+    }
+    sensorOk();
   }
   function locFail(err){
     var t='مش قادر أحدد موقعك. اسمح للموقع في إعدادات المتصفح وجرّب تاني.';
@@ -569,33 +620,45 @@ if(!current().a)openSurah(sid,ai);
     else if(err&&err.code===3)t='الموقع خد وقت طويل. جرّب تاني في مكان مفتوح.';
     setMsg(t);
   }
-  function askCompass(){
-    if(typeof DeviceOrientationEvent==='undefined'){
-      if(qb!==null)setMsg('الجهاز ده مش فيه بوصلة. اتجاه القبلة من مكانك '+Math.round(qb)+'° '+dirName(qb)+'، وجّه الموبايل من ناحية الشمال.');
-      return;
-    }
-    if(typeof DeviceOrientationEvent.requestPermission==='function'){
-      try{
-        DeviceOrientationEvent.requestPermission().then(function(){attach()}).catch(function(){attach()});
-      }catch(e){attach()}
-      return;
-    }
-    attach();
-  }
   window.startQibla=function(){
     var b=el('qibla-start');
-    if(qb!==null){render();return;}
+    if(qb!==null){ render(); if(mode==='idle')compassBtn('فعّل البوصلة',true); return }
     if(!navigator.geolocation){setMsg('المتصفح ده مش بيدعم تحديد الموقع، فمش ممكن نحسب اتجاه القبلة.');return}
     setMsg('بنجيب موقعك…');
     if(b)b.hidden=true;
     navigator.geolocation.getCurrentPosition(function(pos){
       qb=bearing(pos.coords.latitude,pos.coords.longitude);
-      render();
-      setMsg('اتجاه القبلة محسوب من موقعك. لو السهم مش ثابت، لف الموبايل ببطء.');
-      askCompass();
+      heading=null; mode='idle'; render(); setDraggable(true);
+      setMsg('اتجاه القبلة محسوب من مكانك. اضغط «فعّل البوصلة» عشان السهم يلف مع حركة الموبايل، أو لفّ الدايرة بإيدك لحد ما «ش» يبقى في اتجاه الشمال.');
+      setHelp(false); compassBtn('فعّل البوصلة',true);
     },function(err){locFail(err);if(b)b.hidden=false;},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   };
+  function bindDrag(){
+    var c=el('qibla-compass'); if(!c)return;
+    var dragging=false,last=0;
+    function ang(x,y){var r=c.getBoundingClientRect();return Math.atan2(y-r.top-r.height/2,x-r.left-r.width/2)*180/Math.PI}
+    c.addEventListener('pointerdown',function(e){
+      if(qb===null||mode==='sensor')return;
+      if(hintTimer){clearTimeout(hintTimer);hintTimer=null}
+      mode='manual'; dragging=true; if(heading===null)heading=0;
+      c.classList.add('dragging'); last=ang(e.clientX,e.clientY);
+      setMsg('لفّ الدايرة بإيدك لحد ما «ش» يبقى في اتجاه الشمال، والسهم هيوريك القبلة.');
+      try{c.setPointerCapture(e.pointerId)}catch(err){}
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      var a=ang(e.clientX,e.clientY), d=a-last; last=a;
+      heading=((heading+d)%360+360)%360; render(); e.preventDefault();
+    },{passive:false});
+    function stop(){ if(!dragging)return; dragging=false; c.classList.remove('dragging') }
+    window.addEventListener('pointerup',stop);
+    window.addEventListener('pointercancel',stop);
+  }
+  bindDrag();
   var st=el('qibla-start'); if(st)st.addEventListener('click',function(){window.startQibla()});
+  var cb=el('qibla-compass-btn'); if(cb)cb.addEventListener('click',function(){enableCompass()});
+  render();
 })();
 </script>
 <div class="cert-overlay" id="cert-overlay" hidden>
