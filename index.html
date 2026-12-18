@@ -1583,7 +1583,7 @@ function drawCard(card,mode){
   var top=story?400:246, maxH=story?900:414, maxW=W-2*(inset+90);
   var fam=(card.family==='hafs')?'"KFGQPC Hafs"':'Amiri';
   var o={family:fam,weight:card.weight||'700',maxW:maxW,maxH:maxH,
-         max:card.kind==='greet'?(story?150:112):(card.kind==='ayah'?(story?96:72):(story?84:64)),
+         max:card.kind==='greet'?(story?170:124):(card.kind==='ayah'?(story?124:96):(story?132:104)),
          min:story?44:32,lh:card.family==='hafs'?2.05:1.95};
   var fit=fitBlock(g,card.text,o);
   var blockH=fit.lines.length*fit.lh;
