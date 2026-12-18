@@ -634,7 +634,7 @@ if(!current().a)openSurah(sid,ai);
     ctx.save();ctx.globalAlpha=.55;
     for(var yy=0;yy<H;yy+=42){for(var xx=0;xx<W;xx+=42){ctx.beginPath();ctx.arc(xx,yy,1.5,0,6.3);ctx.fillStyle=P.dot;ctx.fill()}}
     ctx.restore();
-    var cxT=photo?W/2-150:W/2, maxW=W-2*430;
+    var cxT=photo?W/2-150:W/2, maxW=2*(1142-cxT);
     var AX=cxT;
     ctx.save();ctx.beginPath();ctx.moveTo(AX-300,470);ctx.lineTo(AX-300,258);ctx.quadraticCurveTo(AX,70,AX+300,258);ctx.lineTo(AX+300,470);
     ctx.strokeStyle=P.arc1;ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();
@@ -656,7 +656,9 @@ if(!current().a)openSurah(sid,ai);
     ctx.strokeStyle=GOLD;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-170,362);ctx.lineTo(W/2+170,362);ctx.stroke();
     star(ctx,W/2,362,11,5,GOLD,0);
     ctx.fillStyle=P.ink;ctx.font='600 42px '+UI;ctx.fillText('تشهد منصة نور القرآن أن',cxT,432,maxW);
-    ctx.fillStyle=P.teal;ctx.font='700 92px '+UI;ctx.fillText(name,cxT,532,maxW);
+    var nf=92;ctx.font='700 '+nf+'px '+UI;
+    while(ctx.measureText(name).width>maxW&&nf>46){nf-=4;ctx.font='700 '+nf+'px '+UI}
+    ctx.fillStyle=P.teal;ctx.fillText(name,cxT,532,maxW);
     var tw=Math.min(ctx.measureText(name).width, maxW);
     ctx.strokeStyle=P.teal2;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cxT-tw/2,566);ctx.lineTo(cxT+tw/2,566);ctx.stroke();
     leaf(ctx,cxT-tw/2-18,566,-16,-1.4,P.leafA);leaf(ctx,cxT+tw/2+18,566,16,1.4,P.leafA);
