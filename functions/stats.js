@@ -23,7 +23,15 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const key = env.STATS_KEY || '';
   const given = url.searchParams.get('k') || '';
-  const html = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
+  const sec = {
+    'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'private, no-store, max-age=0',
+    'referrer-policy': 'no-referrer',
+    'x-robots-tag': 'noindex, nofollow, noarchive',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY'
+  };
+  const html = sec;
   if (!key || given !== key) {
     return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>غير متاح</title><body style="font-family:system-ui;padding:40px;text-align:center;color:#556">الصفحة دي مش متاحة.</body></html>', { status: 404, headers: html });
   }
@@ -39,7 +47,7 @@ export async function onRequestGet({ request, env }) {
     const tod = ((await db.prepare('SELECT COALESCE(visitors,0) AS v, COALESCE(views,0) AS p FROM daily WHERE day = ?1').bind(todayKey).all()).results || [{}])[0] || {};
 
     if (url.searchParams.get('format') === 'json') {
-      return new Response(JSON.stringify({ ok: true, totalVisitors: Number(tot.v || 0), totalViews: Number(tot.p || 0), todayVisitors: Number(tod.v || 0), todayViews: Number(tod.p || 0), days, countries: geo, devices: dev }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+      return new Response(JSON.stringify({ ok: true, totalVisitors: Number(tot.v || 0), totalViews: Number(tot.p || 0), todayVisitors: Number(tod.v || 0), todayViews: Number(tod.p || 0), days, countries: geo, devices: dev }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store, max-age=0', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex, nofollow, noarchive', 'x-content-type-options': 'nosniff' } });
     }
 
     const rows = days.map((r) => '<tr><td>' + esc(niceDay(r.day)) + '</td><td class="n">' + ar(r.visitors) + '</td><td class="n">' + ar(r.views) + '</td></tr>').join('') || '<tr><td colspan="3" class="empty">لسه مفيش زوار.</td></tr>';
