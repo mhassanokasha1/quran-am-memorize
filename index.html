@@ -454,15 +454,50 @@ color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
 .visits{margin:0 0 10px;padding:0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .visits .vdot{opacity:.45}
 </style>
+<style>
+/* v27: شاشة طفل مركّزة + أدوات ولي الأمر + سلة التسميع + نطاق التكرار */
+.kid-hero{display:flex;align-items:center;gap:10px;border:1px solid #f0d9a0;border-radius:16px;padding:10px 12px;margin:0 0 10px;background:linear-gradient(180deg,#fffdf4,#fff3cf)}
+.kid-hero .kh-emoji{font-size:26px;line-height:1}
+.kid-hero .kh-body{flex:1;min-width:0}
+.kid-hero .kh-text{margin:0;font-size:13.5px;font-weight:800;color:#12503f}
+.kid-stars{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px;min-height:18px}
+.kid-stars span{font-size:16px;line-height:1;animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.firstrun{border:1px solid #b9a2ef;background:#f7f2ff;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.firstrun p{margin:0 0 8px;font-size:13px;color:#4a2f8f;font-weight:700;line-height:1.6}
+.range-box{margin:10px 0 0;border:1px solid var(--rule);border-radius:14px;padding:10px 12px;background:#fff}
+.range-title{margin:0 0 8px;font-size:14px}
+.range-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.range-row label{font-size:13px;font-weight:700;color:var(--muted)}
+.range-row select{min-height:46px;min-width:96px;border-radius:12px;border:1px solid #cddbd5;padding:4px 8px;font-size:15px;font-weight:700;background:#fff;color:inherit}
+#range-play{min-height:50px;width:100%;font-size:15px}
+.rec-basket{margin:10px 0 0;border:1px dashed #cddbd5;border-radius:14px;padding:9px 11px;background:#fbfffd}
+.rec-basket h3{margin:0 0 6px;font-size:13px}
+.rec-item{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.rec-item .rec-label{font-size:11.5px;font-weight:800;color:var(--teal);min-width:72px}
+.rec-item audio{flex:1;min-width:150px;height:36px}
+#rec-clear-all{min-height:44px;margin-top:4px}
+.bk-summary{margin:0 0 6px!important;font-size:12.5px;font-weight:800;color:var(--teal)!important}
+.bk-warn{margin:0 0 8px!important;font-size:11.5px;color:#932e30!important;font-weight:700}
+#bk-dl{min-height:44px}
+#parent-tools{grid-template-columns:repeat(2,1fr)}
+#parent-tools .tabgrid-tile{min-height:76px;font-size:14px}
+#learn .step-grid .btn.step,#learn #play,#learn #mark,#learn #record{min-height:52px;font-size:15px}
+</style>
+
 </head>
 <body>
 <main class="wrap">
 <header><div class="brand" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 10c-4-3-8-4-12-3v17c4-1 8 0 12 3 4-3 8-4 12-3V7c-4-1-8 0-12 3Zm0 0v17M9 13l3 1m11-1-3 1M9 17l3 1m11-1-3 1"/></svg></div><div class="header-title"><h1>نور القرآن</h1><p class="sub">القرآن كامل للأطفال</p></div><button id="theme" class="theme-toggle" type="button" aria-pressed="false" aria-label="وضع الأطفال"><span class="toggle-icon" aria-hidden="true"><svg id="theme-balloon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path fill="#ffd38e" d="M18 9c0 4.1-2.7 6.9-6 6.9S6 13.1 6 9a6 6 0 0 1 12 0Z"/><path d="m12 16-1 2h2l-1-2Zm0 2c2 1.8 0 2.6 .5 4M9 9a3 3 0 0 1 2-2.8"/></svg><svg id="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span id="theme-label">أطفال</span></button><button id="dark" class="theme-toggle" type="button" aria-pressed="false" aria-label="تشغيل الوضع الليلي"><span class="toggle-icon" aria-hidden="true"><svg id="dark-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg id="dark-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span></button></header><div class="kid-deco" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="24" r="16.5" fill="#f2c14e" stroke="#6b4bbd" stroke-width="3"/><circle cx="30.6" cy="24" r="14.6" fill="#6b4bbd"/><circle cx="30.6" cy="24" r="12.9" fill="var(--kd-bg,#fdf6e3)"/></svg><svg viewBox="0 0 72 48" aria-hidden="true"><path d="M42 6l3.7 7.9 8.6.8-6.5 5.7 2 8.5-7.6-4.6-7.6 4.6 2-8.5-6.5-5.7 8.6-.8z" fill="#f2c14e" stroke="#6b4bbd" stroke-width="3" stroke-linejoin="round"/><path d="M17 24l2.8 5.9 6.4.6-4.9 4.3 1.5 6.4-5.8-3.5-5.8 3.5 1.5-6.4-4.9-4.3 6.4-.6z" fill="#d9c7f7" stroke="#6b4bbd" stroke-width="2.6" stroke-linejoin="round"/><path d="M58 26l2.6 5.5 6 .5-4.6 4 1.4 6-5.4-3.3-5.4 3.3 1.4-6-4.6-4 6-.5z" fill="#f2c4e0" stroke="#6b4bbd" stroke-width="2.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 48 60" aria-hidden="true"><circle cx="24" cy="6" r="4.2" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2.6"/><path d="M13 20c0-6.5 4.6-10 11-10s11 3.5 11 10Z" fill="#8fd0c2" stroke="#6b4bbd" stroke-width="2.6" stroke-linejoin="round"/><rect x="11" y="20" width="26" height="4.6" rx="2.3" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2.4"/><rect x="14" y="24.6" width="20" height="19" fill="#fdf6e3" stroke="#6b4bbd" stroke-width="2.6"/><path d="M19 43.6V32.6a2.4 2.4 0 0 1 4.8 0v11Zm9 0V32.6a2.4 2.4 0 0 1 4.8 0v11Z" fill="#f2c14e" stroke="#6b4bbd" stroke-width="1.8"/><rect x="11" y="43.6" width="26" height="4.6" rx="2.3" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2.4"/><path d="M17 52h14l-3 4h-8Z" fill="#8fd0c2" stroke="#6b4bbd" stroke-width="2.4" stroke-linejoin="round"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l5.2 6.6 8.1-2.1-2.1 8.1L42 21.3l-6.4 4.6L38 34.4l-8.4-.6L27.6 42 24 36.4 20.4 42l-2-8.2-8.4.6 2.4-8.5L6 21.3l6.8-5.2-2.1-8.1 8.1 2.1Z" fill="#8fd0c2" stroke="#6b4bbd" stroke-width="3" stroke-linejoin="round"/><path d="M24 11.5l3.2 4.1 5.1-1.3-1.3 5.1 4.3 3-4.3 3 1.3 5.1-5.1-1.3-3.2 4.1-3.2-4.1-5.1 1.3 1.3-5.1-4.3-3 4.3-3-1.3-5.1 5.1 1.3Z" fill="#fdf6e3" stroke="#6b4bbd" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 17.4l1.9 2.4 3-.8-.8 3 2.5 1.8-2.5 1.8.8 3-3-.8-1.9 2.4-1.9-2.4-3 .8.8-3-2.5-1.8 2.5-1.8-.8-3 3 .8Z" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2"/></svg><svg viewBox="0 0 56 48" aria-hidden="true"><path d="M30 4a4.6 4.6 0 1 0 2.6 8.4A3.6 3.6 0 0 1 28 4Z" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 12.4v4.2" stroke="#6b4bbd" stroke-width="2.4"/><path d="M9 32c0-10 8.5-15.4 19-15.4S47 22 47 32Z" fill="#8fd0c2" stroke="#6b4bbd" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="32" width="42" height="5.2" rx="2.6" fill="#f2c14e" stroke="#6b4bbd" stroke-width="2.4"/><rect x="10" y="37.2" width="36" height="6.4" fill="#d9c7f7" stroke="#6b4bbd" stroke-width="2.6"/><path d="M15 43.6v-4.4a2 2 0 0 1 4 0v4.4Zm9 0v-4.4a2 2 0 0 1 4 0v4.4Zm9 0v-4.4a2 2 0 0 1 4 0v4.4Z" fill="#fdf6e3" stroke="#6b4bbd" stroke-width="1.6"/><rect x="4" y="43.6" width="48" height="3.6" rx="1.8" fill="#d9c7f7" stroke="#6b4bbd" stroke-width="2.2"/></svg></div>
-<nav class="tabgrid" aria-label="أقسام التطبيق"><button class="tabgrid-tile" id="learn-tab" type="button" aria-pressed="true" aria-controls="learn"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M9 8.5h6"/></svg><span class="tile-name">الحفظ</span></button><button class="tabgrid-tile" id="progress-tab" type="button" aria-pressed="false" aria-controls="progress"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span class="tile-name">التقدّم</span></button><button class="tabgrid-tile" id="read-tab" type="button" aria-pressed="false" aria-controls="read"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.3 4.5 4.3v12.9c3 0 5.5.7 7.5 2.2 2-1.5 4.5-2.2 7.5-2.2V4.3c-3 0-5.5.7-7.5 2.2z"/><path d="M12 6.5v12.9"/></svg><span class="tile-name">القرآن</span></button><button class="tabgrid-tile" id="stickers-tab" type="button" aria-pressed="false" aria-controls="stickers"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.6l1.1 2.3 2.5.4-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.4z"/></svg><span class="tile-name">ستيكرات</span></button><button class="tabgrid-tile" id="hadith-tab" type="button" aria-pressed="false" aria-controls="hadith"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a6.5 6.5 0 0 1-6.5 6.5H9l-4 3v-6.2A6.5 6.5 0 0 1 11.5 5h2A6.5 6.5 0 0 1 20 11.5z"/></svg><span class="tile-name">أحاديث</span></button><button class="tabgrid-tile" id="adhkar-tab" type="button" aria-pressed="false" aria-controls="adhkar"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.1"/><circle cx="5.8" cy="11.5" r="2.1"/><circle cx="18.2" cy="11.5" r="2.1"/><circle cx="12" cy="17.8" r="2.1"/></svg><span class="tile-name">أذكار</span></button><button class="tabgrid-tile" id="prayer-tab" type="button" aria-pressed="false" aria-controls="prayer"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-7.5a8 8 0 0 1 16 0V20"/><path d="M3 20h18"/><path d="M12 4.2v2.6"/></svg><span class="tile-name">الصلاة</span></button><button class="tabgrid-tile" id="qibla-tab" type="button" aria-pressed="false" aria-controls="qibla"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M15.4 8.6l-2.2 5-4.6 1.8 2.2-5z"/></svg><span class="tile-name">القبلة</span></button><button class="tabgrid-tile" id="books-tab" type="button" aria-pressed="false" aria-controls="books"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h5.5V20H4z"/><path d="M9.5 4.5h5.5V20H9.5z"/><path d="M15 9h4.5v11H15z"/></svg><span class="tile-name">كتب<span class="tab-badge">قريباً</span></span></button></nav>
+<nav class="tabgrid" aria-label="أقسام التطبيق"><button class="tabgrid-tile" id="learn-tab" type="button" aria-pressed="true" aria-controls="learn"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M9 8.5h6"/></svg><span class="tile-name">الحفظ</span></button><button class="tabgrid-tile" id="progress-tab" type="button" aria-pressed="false" aria-controls="progress"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span class="tile-name">التقدّم</span></button><button class="tabgrid-tile" id="read-tab" type="button" aria-pressed="false" aria-controls="read"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.3 4.5 4.3v12.9c3 0 5.5.7 7.5 2.2 2-1.5 4.5-2.2 7.5-2.2V4.3c-3 0-5.5.7-7.5 2.2z"/><path d="M12 6.5v12.9"/></svg><span class="tile-name">القرآن</span></button><button class="tabgrid-tile" id="hadith-tab" type="button" aria-pressed="false" aria-controls="hadith"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a6.5 6.5 0 0 1-6.5 6.5H9l-4 3v-6.2A6.5 6.5 0 0 1 11.5 5h2A6.5 6.5 0 0 1 20 11.5z"/></svg><span class="tile-name">أحاديث</span></button><button class="tabgrid-tile" id="adhkar-tab" type="button" aria-pressed="false" aria-controls="adhkar"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.1"/><circle cx="5.8" cy="11.5" r="2.1"/><circle cx="18.2" cy="11.5" r="2.1"/><circle cx="12" cy="17.8" r="2.1"/></svg><span class="tile-name">أذكار</span></button><button class="tabgrid-tile" id="parent-tab" type="button" aria-pressed="false" aria-controls="parent"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6z"/><path d="M9.5 12.2l1.8 1.8 3.4-3.6"/></svg><span class="tile-name">ولي الأمر</span></button></nav>
 <noscript>فعّل JavaScript لاستخدام التطبيق.</noscript>
+<section id="parent" hidden aria-labelledby="parent-title"><h2 id="parent-title">ولي الأمر</h2><p class="note">أدوات الكبار: مواقيت الصلاة، القبلة، الستيكرات، والكتب. الحفظ والتسميع في تاب «الحفظ».</p><div class="tabgrid" id="parent-tools"><button class="tabgrid-tile" id="prayer-tab" type="button" aria-pressed="false" aria-controls="prayer"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-7.5a8 8 0 0 1 16 0V20"/><path d="M3 20h18"/><path d="M12 4.2v2.6"/></svg><span class="tile-name">الصلاة</span></button><button class="tabgrid-tile" id="qibla-tab" type="button" aria-pressed="false" aria-controls="qibla"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M15.4 8.6l-2.2 5-4.6 1.8 2.2-5z"/></svg><span class="tile-name">القبلة</span></button><button class="tabgrid-tile" id="stickers-tab" type="button" aria-pressed="false" aria-controls="stickers"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.6l1.1 2.3 2.5.4-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.4z"/></svg><span class="tile-name">ستيكرات</span></button><button class="tabgrid-tile" id="books-tab" type="button" aria-pressed="false" aria-controls="books"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h5.5V20H4z"/><path d="M9.5 4.5h5.5V20H9.5z"/><path d="M15 9h4.5v11H15z"/></svg><span class="tile-name">كتب<span class="tab-badge">قريباً</span></span></button></div></section>
 <section id="learn" aria-label="الحفظ">
+<div class="kid-hero" id="kid-hero"><span class="kh-emoji" aria-hidden="true">🌙</span><div class="kh-body"><p class="kh-text" id="hero-text">يلا نبدأ نجمة النهارده</p><div class="kid-stars" id="hero-stars"></div></div></div>
+<div class="firstrun" id="firstrun" hidden><p>أول مرة على المتصفح ده؟ لو كنت حفظت قبل كده على جهاز تاني، استرجع كود النسخة من تاب التقدّم.</p><div class="bk-row"><button class="btn" id="firstrun-go" type="button">افتح التقدّم</button><button class="btn" id="firstrun-x" type="button">تمام</button></div></div>
+
 <section class="study-intro" aria-labelledby="goal-title"><div class="study-top"><h2 id="goal-title">هدف النهارده</h2><select id="goal-target" aria-label="عدد الآيات في الهدف اليومي"><option value="1">آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option></select></div><div class="goalline"><p class="goal-count" id="goal-count" aria-live="polite"></p><p class="goal-small" id="goal-day"></p></div><progress id="goal-progress" class="goal-progress" max="1" value="0" aria-label="تقدم الهدف اليومي"></progress><p id="goal-won" class="goal-won" hidden>أحسنت! كسبت نجمة النهارده.</p></section>
-<section class="cert-block" id="cert-block" aria-labelledby="cert-card-title"><div class="cert-card"><span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.1 14.6 5.4 21.4l6.6-2.6 6.6 2.6-2.7-6.8" fill="#1f7a63" opacity=".9"/><path d="M12 2.3l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 8.9l6.3-.9z" fill="#fff8e6" stroke="#8a6414" stroke-width="1.4" stroke-linejoin="round"/></svg></span><div class="cert-card-text"><h2 id="cert-card-title">شهادة الحفظ</h2><p class="cert-why" id="cert-why">اكتب اسمك واحفظ أول آية، وشهادتك تطلع باسمك ومقدار حفظك.</p></div><button id="cert-open" class="cert-open" type="button">ابدأ شهادتك</button></div></section>
+
 <div class="choose"><label for="surah">اختار سورة</label><select id="surah"></select></div><p id="surah-state" class="state" role="status"></p><p id="net-state" class="state" role="status" hidden></p>
 <div class="card"><div class="verseinfo"><span id="verse-num"></span><span id="surah-count"></span></div><div id="verse-display" aria-live="polite" aria-atomic="true"><div class="bism" id="bism"></div><p class="verse" id="verse"></p></div><div class="lex" id="word-box" hidden><div class="lex-title">معاني كلمات من الآية</div><div class="lex-row" id="word-buttons"></div><p class="lex-text" id="word-text" aria-live="polite" hidden></p></div></div>
 <section class="steps" aria-labelledby="steps-title"><p id="steps-title" class="steps-heading">نجوم الآية</p><div class="step-grid"><button id="star-heard" class="btn step" type="button" disabled><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>سمعت</span></button><button id="star-repeat" class="btn step" type="button" aria-pressed="false"><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>ردّدت</span></button><button id="star-mark" class="btn step" type="button" aria-pressed="false"><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>حفظت</span></button></div><p class="note step-help">نجمة «سمعت» بتنور بعد التلاوة. علّم على «ردّدت» و«حفظت» لما تخلص.</p></section>
@@ -475,11 +510,14 @@ color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
   <button class="share-nudge-x" id="share-nudge-x" type="button" aria-label="إغلاق">×</button>
 </div>
 <div class="nav"><button id="prev" class="btn">→ الآية السابقة</button><button id="next" class="btn">الآية التالية ←</button></div>
-<section class="tafsir" aria-label="التفسير"><button id="tafsir-toggle" class="btn tafsir-toggle" type="button" aria-expanded="false" aria-controls="tafsir-panel">التفسير</button><div id="tafsir-panel" class="tafsir-panel" hidden><p id="tafsir-text" aria-live="polite"></p><p class="tafsir-src"><select id="tafsir-pick" aria-label="اختيار التفسير" hidden></select> <span id="tafsir-source"></span></p></div></section><div class="controls"><div class="controlrow"><button id="play" class="btn primary">▶ اسمع الآية</button><div class="repeat"><label for="repeat">تكرار</label><select id="repeat" aria-label="عدد مرات التكرار"><option value="1">١</option><option value="3">٣</option><option value="5">٥</option></select></div></div><p class="state" id="audio-state" role="status"></p><button id="mark" class="btn mark" aria-pressed="false">حفظت الآية</button></div>
+<section class="tafsir" aria-label="التفسير"><button id="tafsir-toggle" class="btn tafsir-toggle" type="button" aria-expanded="false" aria-controls="tafsir-panel">التفسير</button><div id="tafsir-panel" class="tafsir-panel" hidden><p id="tafsir-text" aria-live="polite"></p><p class="tafsir-src"><select id="tafsir-pick" aria-label="اختيار التفسير" hidden></select> <span id="tafsir-source"></span></p></div></section><div class="controls"><div class="controlrow"><button id="play" class="btn primary">▶ اسمع الآية</button><div class="repeat"><label for="repeat">تكرار</label><select id="repeat" aria-label="عدد مرات التكرار"><option value="1">١</option><option value="3">٣</option><option value="5">٥</option><option value="7">٧</option><option value="10">١٠</option></select></div></div><p class="state" id="audio-state" role="status"></p><button id="mark" class="btn mark" aria-pressed="false">حفظت الآية</button></div>
+<section class="range-box" aria-labelledby="range-title"><h2 class="range-title" id="range-title">احفظ مقطع</h2><p class="note">اختار من آية لإية واسمعهم ورا بعض. عدد التكرار من فوق.</p><div class="range-row"><label for="range-from">من آية</label><select id="range-from"></select><label for="range-to">إلى آية</label><select id="range-to"></select></div><button id="range-play" class="btn" type="button">اسمع النطاق</button><p class="note" id="range-note"></p></section>
 <section class="sleep-block" aria-labelledby="sleep-title"><div class="sleep-row"><div><h2 class="sleep-title" id="sleep-title">اسمع ونام</h2><p class="sleep-note">تشغيل السورة المختارة من أول آية لآخر آية.</p></div><button id="sleep" class="btn" type="button" aria-pressed="false">شغّل السورة</button></div><p id="sleep-status" class="state" role="status"></p></section>
-<section class="record" aria-labelledby="record-title"><div class="rec-row"><h2 id="record-title">سمّع لنفسك</h2><button id="record" class="btn">سجّل صوتك</button></div><p class="note">التسجيل على جهازك. وما بيتشاركش إلا لو اخترت تشاركه. التسجيل داخل الصفحة بيتمسح لو سبت الآية.</p><p class="state" id="rec-state" role="status"></p><div id="rec-actions" class="rec-actions" hidden><audio id="recorded" controls dir="ltr" aria-label="اسمع تسجيلك"></audio><button id="discard" class="btn">امسح</button></div><div id="record-share" class="record-share" hidden><button id="share-recording" type="button" class="btn">ابعت تسجيلك لبابا</button><button id="save-recording" type="button" class="btn">نزّل التسجيل</button><p id="record-share-note" class="note record-share-note" role="status"></p></div></section>
+<section class="record" aria-labelledby="record-title"><div class="rec-row"><h2 id="record-title">سمّع لنفسك</h2><button id="record" class="btn">سجّل صوتك</button></div><p class="note">التسجيل على جهازك. وما بيتشاركش إلا لو اخترت تشاركه. آخر محاولتين بيفضلوا في السلة لحد ما تمسحهم بنفسك.</p><p class="state" id="rec-state" role="status"></p><div id="rec-actions" class="rec-actions" hidden><audio id="recorded" controls dir="ltr" aria-label="اسمع تسجيلك"></audio><button id="discard" class="btn">امسح</button></div><div id="record-share" class="record-share" hidden><button id="share-recording" type="button" class="btn">ابعت تسجيلك لبابا</button><button id="save-recording" type="button" class="btn">نزّل التسجيل</button><p id="record-share-note" class="note record-share-note" role="status"></p></div>
+<div class="rec-basket" id="rec-basket" hidden><h3>آخر محاولتين في الجلسة</h3><div id="rec-list"></div><button class="btn" id="rec-clear-all" type="button">امسح السلة</button></div></section>
+<section class="cert-block" id="cert-block" aria-labelledby="cert-card-title"><div class="cert-card"><span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.1 14.6 5.4 21.4l6.6-2.6 6.6 2.6-2.7-6.8" fill="#1f7a63" opacity=".9"/><path d="M12 2.3l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 8.9l6.3-.9z" fill="#fff8e6" stroke="#8a6414" stroke-width="1.4" stroke-linejoin="round"/></svg></span><div class="cert-card-text"><h2 id="cert-card-title">شهادة الحفظ</h2><p class="cert-why" id="cert-why">اكتب اسمك واحفظ أول آية، وشهادتك تطلع باسمك ومقدار حفظك.</p></div><button id="cert-open" class="cert-open" type="button">ابدأ شهادتك</button></div></section>
 </section>
-<section id="progress" class="progress" aria-labelledby="progress-title" hidden><h2 id="progress-title">متابعة الحفظ</h2><p class="note">الأرقام حسب الآيات اللي علّمت عليها. التقدم محفوظ في المتصفح ده فقط، ومفيش تصحيح تلقائي للتلاوة.</p><section class="ch-card" id="ch-card" aria-labelledby="ch-title"><h3 id="ch-title">تحدي الأسبوع</h3><p class="ch-line" id="ch-line">احفظ ٥ آيات جديدة قبل آخر الأسبوع.</p><div class="ch-bar" id="ch-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ch-fill"></span></div><p class="ch-left" id="ch-left"></p><div class="ch-medals" id="ch-medals" aria-label="الميداليات"></div><p class="ch-done" id="ch-done" hidden></p></section><div class="total"><strong id="progress-count"></strong><progress id="progress-bar" max="564" value="0" aria-label="نسبة حفظ الجزء"></progress></div><p id="storage-status" class="state err" role="status"></p><section class="bk-card" aria-labelledby="bk-title"><h3 id="bk-title">نسخة احتياطية للتقدم</h3><p>الكود ده فيه الآيات اللي حفظها الطفل، واسمه، وميدالياته. احفظه في مكان آمن، أو الصقه في جهاز تاني وكمّل من نفس المكان. التواريخ اليومية مش جوّه الكود.</p><button class="btn" id="bk-make" type="button">طلّع كود النسخة</button><textarea id="bk-code" readonly hidden aria-label="كود النسخة"></textarea><div class="bk-row" id="bk-copy-row" hidden><button class="btn" id="bk-copy" type="button">انسخ الكود</button></div><div class="bk-row"><input class="bk-in" id="bk-in" type="text" placeholder="الصق الكود هنا لاستعادة التقدم" aria-label="كود الاستعادة"><button class="btn" id="bk-apply" type="button">استعادة</button></div><p id="bk-status" role="status"></p></section>
+<section id="progress" class="progress" aria-labelledby="progress-title" hidden><h2 id="progress-title">متابعة الحفظ</h2><p class="note">الأرقام حسب الآيات اللي علّمت عليها. التقدم محفوظ في المتصفح ده فقط، ومفيش تصحيح تلقائي للتلاوة.</p><section class="ch-card" id="ch-card" aria-labelledby="ch-title"><h3 id="ch-title">تحدي الأسبوع</h3><p class="ch-line" id="ch-line">احفظ ٥ آيات جديدة قبل آخر الأسبوع.</p><div class="ch-bar" id="ch-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ch-fill"></span></div><p class="ch-left" id="ch-left"></p><div class="ch-medals" id="ch-medals" aria-label="الميداليات"></div><p class="ch-done" id="ch-done" hidden></p></section><div class="total"><strong id="progress-count"></strong><progress id="progress-bar" max="564" value="0" aria-label="نسبة حفظ الجزء"></progress></div><p id="storage-status" class="state err" role="status"></p><section class="bk-card" aria-labelledby="bk-title"><h3 id="bk-title">نسخة احتياطية للتقدم</h3><p>الكود ده فيه الآيات اللي حفظها الطفل، واسمه، وميدالياته. احفظه في مكان آمن، أو الصقه في جهاز تاني وكمّل من نفس المكان. التواريخ اليومية مش جوّه الكود.</p><p class="bk-summary" id="bk-summary"></p><button class="btn" id="bk-make" type="button">طلّع كود النسخة</button><textarea id="bk-code" readonly hidden aria-label="كود النسخة"></textarea><div class="bk-row" id="bk-copy-row" hidden><button class="btn" id="bk-copy" type="button">انسخ الكود</button><button class="btn" id="bk-dl" type="button">نزّل ملف النسخة</button></div><p class="bk-warn">قبل ما تمسح بيانات المتصفح أو الكاش، نزّل ملف النسخة الأول.</p><div class="bk-row"><input class="bk-in" id="bk-in" type="text" placeholder="الصق الكود هنا لاستعادة التقدم" aria-label="كود الاستعادة"><button class="btn" id="bk-apply" type="button">استعادة</button></div><p id="bk-status" role="status"></p></section>
 <ul id="surah-progress" class="surahrows"></ul></section>
 <section id="hadith" hidden aria-labelledby="hadith-title"><div class="ref-head"><h2 id="hadith-title">مكتبة الأحاديث</h2><p>أحاديث مختارة من صحيح البخاري وصحيح مسلم وجامع الترمذي. لكل حديث النص دون الإسناد، مع المرجع والدرجة. المصدر: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Sunnah.com</a>.</p></div><div id="hadith-filters" role="group" aria-label="أقسام الأحاديث" class="ref-groups"></div><p id="hadith-count" class="ref-count" aria-live="polite"></p><div id="hadith-cards" class="ref-cards"></div></section>
 
@@ -577,7 +615,7 @@ by('star-repeat').onclick=()=>{const k=key();echo.has(k)?echo.delete(k):echo.add
 by('star-mark').onclick=()=>by('mark').click();
 function heardVerse(k){if(!heard.has(k)){heard.add(k);saveStudy();renderStudy()}}
 let activeSection='learn';
-function switchSection(section){if(!['learn','read','progress','hadith','adhkar','prayer','qibla','books','stickers'].includes(section)||section===activeSection)return;if(typeof closeTafsir==='function')try{closeTafsir()}catch(e){}if(typeof closeStickerSheet==='function')try{closeStickerSheet()}catch(e){}if(activeSection==='learn'){surahScroll=window.scrollY;stopAudio();clearRecording();stopSleep();}if(activeSection==='progress')clearCertificate();if(section==='progress'){renderProgress();renderCertificate();}if(section==='learn')renderStudy();if(section==='read')renderRead();if(section==='qibla')startQibla();if(section==='prayer')startPrayer();if(section==='books')renderBooks();if(section==='stickers'&&typeof renderStickers==='function')renderStickers();for(const id of ['learn','read','progress','hadith','adhkar','prayer','qibla','books','stickers']){by(id).hidden=id!==section;by(id+'-tab').setAttribute('aria-pressed',String(id===section))}activeSection=section;window.scrollTo(0,section==='learn'?surahScroll:0);if(!navFromHistory){try{history.pushState({tab:section},'','#'+section)}catch(e){}}}
+function switchSection(section){if(!['learn','read','progress','hadith','adhkar','parent','prayer','qibla','books','stickers'].includes(section)||section===activeSection)return;if(typeof closeTafsir==='function')try{closeTafsir()}catch(e){}if(typeof closeStickerSheet==='function')try{closeStickerSheet()}catch(e){}if(activeSection==='learn'){surahScroll=window.scrollY;stopAudio();clearRecording();stopSleep();}if(activeSection==='progress')clearCertificate();if(section==='progress'){renderProgress();renderCertificate();}if(section==='learn')renderStudy();if(section==='read')renderRead();if(section==='qibla')startQibla();if(section==='prayer')startPrayer();if(section==='books')renderBooks();if(section==='stickers'&&typeof renderStickers==='function')renderStickers();for(const id of ['learn','read','progress','hadith','adhkar','parent','prayer','qibla','books','stickers']){by(id).hidden=id!==section;by(id+'-tab').setAttribute('aria-pressed',String(id===section))}activeSection=section;window.scrollTo(0,section==='learn'?surahScroll:0);if(!navFromHistory){try{history.pushState({tab:section},'','#'+section)}catch(e){}}}
 var navFromHistory=false;window.addEventListener('popstate',function(e){navFromHistory=true;try{switchSection((e.state&&e.state.tab)||'learn')}catch(err){}navFromHistory=false;});try{history.replaceState({tab:'learn'},'','#learn')}catch(e){}by('hadith-tab').onclick=()=>switchSection('hadith');by('books-tab').onclick=()=>switchSection('books');by('stickers-tab').onclick=()=>switchSection('stickers');by('adhkar-tab').onclick=()=>switchSection('adhkar');by('prayer-tab').onclick=()=>switchSection('prayer');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeSection==='learn')renderDaily()});
 /* Exact source excerpts, metadata and links. */
@@ -2435,4 +2473,188 @@ document.addEventListener('keydown',function(ev){
   }catch(e){}
 })();
 </script>
+<script>
+/* v27 — تجربة الطفل: تاب ولي الأمر، سلة التسميع، نسخة احتياطية بالملف، نطاق التكرار */
+(function(){
+  function by(id){return document.getElementById(id)}
+  var PARENT=['prayer','qibla','stickers','books'];
+
+  /* 1) أدوات الكبار في تاب مستقل */
+  var pt=by('parent-tab');
+  if(pt)pt.onclick=function(){switchSection('parent')};
+  if(typeof switchSection==='function'){
+    var sw=switchSection;
+    switchSection=function(sec){
+      sw(sec);
+      if(pt)pt.setAttribute('aria-pressed',String(sec==='parent'||PARENT.indexOf(sec)>=0));
+    };
+  }
+
+  /* 2) سلة التسميع: آخر محاولتين بيفضلوا في الجلسة */
+  var clips=[];
+  function renderBasket(){
+    var box=by('rec-basket'),list=by('rec-list');
+    if(!box||!list)return;
+    list.textContent='';
+    if(!clips.length){box.hidden=true;return}
+    box.hidden=false;
+    clips.forEach(function(c,i){
+      var row=document.createElement('div');row.className='rec-item';
+      var lab=document.createElement('span');lab.className='rec-label';lab.textContent=i===0?'آخر محاولة':'اللي قبلها';
+      var au=document.createElement('audio');au.controls=true;au.preload='metadata';au.src=c.url;
+      row.append(lab,au);list.append(row);
+    });
+  }
+  function archiveClip(){
+    try{
+      if(typeof recBlob!=='undefined'&&recBlob){
+        var u=URL.createObjectURL(recBlob);
+        clips.unshift({url:u});
+        if(clips.length>2){var old=clips.pop();try{URL.revokeObjectURL(old.url)}catch(e){}}
+        renderBasket();
+      }
+    }catch(e){}
+  }
+  if(typeof clearRecording==='function'){
+    var cr=clearRecording;
+    clearRecording=function(){archiveClip();cr()};
+  }
+  var ca=by('rec-clear-all');
+  if(ca)ca.onclick=function(){
+    clips.forEach(function(c){try{URL.revokeObjectURL(c.url)}catch(e){}});
+    clips=[];renderBasket();
+    var st=by('rec-state');if(st)st.textContent='سلة التسميع اتمسحت.';
+  };
+
+  /* 3) النسخة الاحتياطية: ملف + ملخص + تنبيه أول مرة */
+  function savedList(){try{var d=JSON.parse(localStorage.getItem('quran-am-v1')||'{}');return Array.isArray(d.done)?d.done:[]}catch(e){return []}}
+  function savedName(){try{return localStorage.getItem('noor-hifz-name')||''}catch(e){return ''}}
+  function bkSummary(){
+    var n=savedList().length,name=savedName(),el=by('bk-summary');
+    if(!el)return;
+    el.textContent='محفوظ على الجهاز: '+n+' آية'+(name?' · الاسم: '+name:'');
+  }
+  bkSummary();
+  var mk=by('bk-make');
+  if(mk)mk.addEventListener('click',function(){
+    setTimeout(function(){
+      bkSummary();
+      var c=by('bk-code'),st=by('bk-status');
+      if(c&&c.value&&st){
+        var n=savedList().length;
+        st.textContent='الكود جاهز — فيه '+n+' آية'+(savedName()?' واسم '+savedName():'')+'. انسخه أو نزّله ملف.';
+      }
+    },60);
+  });
+  var dl=by('bk-dl');
+  if(dl)dl.onclick=function(){
+    var ta=by('bk-code');
+    if(!ta||!ta.value){if(mk)mk.click();ta=by('bk-code')}
+    var code=ta?ta.value:'';
+    if(!code)return;
+    var payload={app:'نور القرآن',kind:'progress-backup',savedAt:new Date().toISOString(),ayahs:savedList().length,name:savedName(),code:code};
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='noor-quran-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}},3000);
+    var st=by('bk-status');
+    if(st)st.textContent='الملف نزل في التنزيلات — فيه '+payload.ayahs+' آية.';
+  };
+  (function firstRun(){
+    var flag='quran-am-seen-v1',seen=null;
+    try{seen=localStorage.getItem(flag)}catch(e){}
+    if(seen||savedList().length)return;
+    var b=by('firstrun');if(!b)return;
+    b.hidden=false;
+    var go=by('firstrun-go'),x=by('firstrun-x');
+    if(go)go.onclick=function(){switchSection('progress')};
+    if(x)x.onclick=function(){b.hidden=true;try{localStorage.setItem(flag,'1')}catch(e){}};
+  })();
+
+  /* 4) نطاق التكرار: من آية لآية */
+  var rangeAudio=null,lastSid=null;
+  function note(msg){var el=by('range-note');if(el)el.textContent=msg||''}
+  function fillRange(){
+    var f=by('range-from'),t=by('range-to');if(!f||!t)return;
+    var d=(typeof current==='function')?current():null;
+    var n=d&&d.a?d.a.length:0;if(!n)return;
+    if(lastSid!==sid||!f.options.length){
+      var keepF=f.value,keepT=t.value;
+      f.textContent='';t.textContent='';
+      for(var i=1;i<=n;i++){f.append(new Option(ar(i),String(i)));t.append(new Option(ar(i),String(i)))}
+      lastSid=sid;
+      f.value=keepF&&+keepF<=n?keepF:String(Math.min(ai+1,n));
+      t.value=keepT&&+keepT<=n?keepT:String(n);
+    }
+  }
+  function stopRange(msg){
+    if(rangeAudio){var a=rangeAudio;rangeAudio=null;a.onended=a.onerror=null;a.pause();a.removeAttribute('src');a.load()}
+    var b=by('range-play');if(b)b.textContent='اسمع النطاق';
+    if(msg)note(msg);
+  }
+  var rp=by('range-play');
+  if(rp)rp.onclick=function(){
+    if(rangeAudio){stopRange('');return}
+    var f=+by('range-from').value,t=+by('range-to').value;
+    if(!(f>0&&t>=f)){note('اختار نطاق صحيح: «من آية» لازم تكون أصغر من أو تساوي «إلى آية».');return}
+    if(typeof stopAudio==='function')stopAudio();
+    if(typeof stopSleep==='function')stopSleep();
+    var reps=Math.max(1,+by('repeat').value||1);
+    var host='https://www.everyayah.com/data/Minshawy_Teacher_128kbps/';
+    var pad=function(x){return String(x).padStart(3,'0')};
+    var cur=f,pass=1,audio=new Audio();rangeAudio=audio;audio.preload='auto';
+    rp.textContent='■ وقّف النطاق';
+    var step=function(){
+      if(rangeAudio!==audio)return;
+      audio.src=host+pad(sid)+pad(cur)+'.mp3';
+      note('آية '+ar(cur)+' · تكرار '+ar(pass)+' من '+ar(reps));
+      audio.play().catch(function(){stopRange('الصوت ما اشتغلش. اتأكد من الإنترنت.')});
+    };
+    audio.onended=function(){
+      if(rangeAudio!==audio)return;
+      if(pass<reps){pass++;step();return}
+      if(cur<t){cur++;pass=1;step();return}
+      stopRange('خلصت النطاق من آية '+ar(f)+' لآية '+ar(t)+'.');
+    };
+    audio.onerror=function(){if(rangeAudio===audio)stopRange('الصوت ما اشتغلش. اتأكد من الإنترنت.')};
+    step();
+  };
+  ['range-from','range-to'].forEach(function(id){
+    var el=by(id);
+    if(el)el.onchange=function(){
+      var f=+by('range-from').value,t=+by('range-to').value;
+      if(t<f)by('range-to').value=String(f);
+      note('');
+    };
+  });
+  fillRange();
+
+  /* 5) شريط نجوم النهارده */
+  function renderHero(){
+    var box=by('hero-stars'),txt=by('hero-text');
+    if(!box)return;
+    box.textContent='';
+    var d=new Date(),p=function(x){return String(x).padStart(2,'0')};
+    var day=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+    var n=0;
+    try{
+      var st=JSON.parse(localStorage.getItem('quran-am-study-v2')||'{}');
+      var done=new Set(savedList());
+      n=Object.keys(st.dates||{}).filter(function(k){return st.dates[k]===day&&done.has(k)}).length;
+    }catch(e){}
+    for(var i=0;i<Math.min(n,12);i++){var s=document.createElement('span');s.textContent='⭐';box.append(s)}
+    if(txt)txt.textContent=n?('كسبت '+ar(n)+' نجمة النهاردة 🎉'):'يلا نبدأ نجمة النهارده';
+  }
+  renderHero();
+  if(typeof renderStudy==='function'){
+    var rs=renderStudy;
+    renderStudy=function(){rs();renderHero();fillRange()};
+  }
+  var progTab=by('progress-tab');
+  if(progTab)progTab.addEventListener('click',function(){setTimeout(bkSummary,60)});
+})();
+</script>
+
 </body></html>
