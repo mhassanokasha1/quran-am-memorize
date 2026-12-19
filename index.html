@@ -1410,7 +1410,8 @@ if(!current().a)openSurah(sid,ai);
   }
   function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
   function arNum(n){try{return new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(n)}catch(e){return String(n)}}
-  function medalSVG(on){
+
+  function arWords(n){var m={0:'صفر آيات',1:'آية واحدة',2:'آيتين',3:'ثلاث آيات',4:'أربع آيات',5:'خمس آيات',6:'ست آيات',7:'سبع آيات',8:'ثمان آيات',9:'تسع آيات',10:'عشر آيات'};return (n in m)?m[n]:arNum(n)+' آية'}  function medalSVG(on){
     var c1=on?'#d9b26a':'#e6e2da', c2=on?'#155849':'#f1efea';
     return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">'
       +'<path d="M14 3 8 15h6l3-6 3 6h6L20 3z" fill="'+c1+'"/>'
@@ -1427,10 +1428,10 @@ if(!current().a)openSurah(sid,ai);
     if(done&&st.medals.indexOf(wk)<0){ st.medals.push(wk); save(st); }
     var medals=st.medals||[];
     var pct=Math.min(100,Math.round(progress/TARGET*100));
-    el('ch-line').textContent='احفظ '+arNum(TARGET)+' آيات جديدة قبل آخر الأسبوع.';
+    el('ch-line').textContent='احفظ خمس آيات جديدة قبل آخر الأسبوع.';
     var fill=el('ch-fill'); if(fill){fill.style.width=pct+'%';fill.style.background=done?'linear-gradient(90deg,#d9b26a,#1f7a63)':'var(--teal)'}
     var bar=el('ch-bar'); if(bar){bar.setAttribute('aria-valuenow',String(pct))}
-    el('ch-left').textContent = done ? 'خلصت التحدي، خدت ميدالية الأسبوع.' : ('فضل لك '+arNum(Math.max(0,TARGET-progress))+' آية.');
+    el('ch-left').textContent = done ? 'خلصت التحدي، خدت ميدالية الأسبوع.' : ('فضل لك '+arWords(Math.max(0,TARGET-progress))+'.');
     var box=el('ch-medals'); if(box){var html='';for(var i=0;i<MEDALS_FOR_CERT;i++){html+='<span class="ch-medal'+(medals[i]?' on':'')+'">'+medalSVG(!!medals[i])+'</span>'} if(medals.length>=MEDALS_FOR_CERT){html+='<span class="ch-crown">'+crownSVG()+'</span>'} box.innerHTML=html}
     var dn=el('ch-done'); if(dn){dn.hidden=!done;dn.textContent=done?'مبروك! الميدالية اتحفظت على جهازك.':''}
     window.__certByMedals = medals.length>=MEDALS_FOR_CERT;
