@@ -1,4 +1,4 @@
-const CACHE = 'noor-quran-v17-01';
+const CACHE = 'noor-quran-v18-01';
 const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
 
 self.addEventListener('install', e => {
