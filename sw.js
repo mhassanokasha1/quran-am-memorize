@@ -1,4 +1,4 @@
-const CACHE = 'noor-quran-v26-02';
+const CACHE = 'noor-quran-v26-03';
 const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // private pages and APIs never touch the cache (the /stats URL carries its key)
+  if (url.pathname.startsWith('/stats') || url.pathname.startsWith('/api/')) return;
 
   if (e.request.mode === 'navigate') {
     // Network first so a new version shows up immediately, cache as the offline fallback.
