@@ -2312,6 +2312,11 @@ document.addEventListener('keydown',function(ev){
   function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function b64d(str){var s=String(str).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
 
+  function num(n){
+    var m={0:'صفر آيات',1:'آية واحدة',2:'آيتين',3:'ثلاث آيات',4:'أربع آيات',5:'خمس آيات',6:'ست آيات',7:'سبع آيات',8:'ثمان آيات',9:'تسع آيات',10:'عشر آيات'};
+    if(n in m)return m[n];
+    try{return new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(n)+' آية'}catch(e){return n+' آية'}
+  }
   function status(msg,err){
     var el=by('bk-status');
     if(!el)return;
@@ -2390,7 +2395,7 @@ document.addEventListener('keydown',function(ev){
 
     if(data.n)put(K_NAME,data.n);
 
-    status('تمت الاستعادة: '+(restored?'ضافت '+restored+' آية، ':'')+'الإجمالي '+cur.size+' آية'+(data.n?' · الاسم: '+data.n:'')+'. الصفحة هتتحدّث.');
+    status('تمت الاستعادة: '+(restored?'ضافت '+num(restored)+'، ':'')+'الإجمالي '+num(cur.size)+(data.n?' · الاسم: '+data.n:'')+'. الصفحة هتتحدّث.');
     setTimeout(function(){try{location.reload()}catch(e){}},1200);
   }
 
