@@ -1,9 +1,18 @@
-const CACHE = 'noor-quran-v31';
-const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
+const CACHE = 'noor-quran-v32';
+const FONTS = 'noor-quran-fonts-v1';
+const CORE = ['./', './index.html', './tafsir.json'];
+const FONT_FILES = ['./kfgqpc-hafs-3.0.woff2', './amiri.woff2'];
 
 self.addEventListener('install', e => {
   // no skipWaiting here: a new version waits until the page asks for it
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(CORE);
+    const f = await caches.open(FONTS);
+    for (const u of FONT_FILES) {
+      try { if (!(await f.match(u))) await f.add(u); } catch (err) {}
+    }
+  })());
 });
 
 self.addEventListener('message', e => {
@@ -13,7 +22,7 @@ self.addEventListener('message', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FONTS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
