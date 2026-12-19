@@ -430,10 +430,9 @@ background:var(--teal);color:#fff;font:inherit;font-size:14.5px;font-weight:800;
 .share-text .share-dal{margin:1px 0 7px;font-size:12.5px;line-height:1.7;font-weight:800;color:var(--teal)}
 [data-dark="1"] .share-text .share-dal{color:#9fd8c6}
 [data-theme=kids] .share-text .share-dal{color:#5a3cae}
-.share-nudge{position:fixed;inset-inline:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:200;
-display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:15px;background:#fff;
-border:1px solid #cddbd5;box-shadow:0 8px 26px #0f2f2633;animation:nudgeIn .28s ease-out}
-.share-nudge[hidden]{display:none}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}@media (prefers-reduced-motion:reduce){.share-nudge{animation:none!important;transition:none!important}}
+.share-nudge{position:static;margin:14px 0 4px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:15px;background:#f4faf7;
+border:1px solid #cddbd5;animation:nudgeIn .28s ease-out}
+.share-nudge[hidden]{display:none}@media (prefers-reduced-motion:reduce){.share-nudge{animation:none!important;transition:none!important}}
 @keyframes nudgeIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .share-nudge-txt{min-width:0;flex:1}
 .share-nudge-txt b{display:block;font-size:13px;line-height:1.5;color:var(--teal)}
@@ -465,6 +464,14 @@ color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
 <div class="choose"><label for="surah">اختار سورة</label><select id="surah"></select></div><p id="surah-state" class="state" role="status"></p><p id="net-state" class="state" role="status" hidden></p>
 <div class="card"><div class="verseinfo"><span id="verse-num"></span><span id="surah-count"></span></div><div id="verse-display" aria-live="polite" aria-atomic="true"><div class="bism" id="bism"></div><p class="verse" id="verse"></p></div><div class="lex" id="word-box" hidden><div class="lex-title">معاني كلمات من الآية</div><div class="lex-row" id="word-buttons"></div><p class="lex-text" id="word-text" aria-live="polite" hidden></p></div></div>
 <section class="steps" aria-labelledby="steps-title"><p id="steps-title" class="steps-heading">نجوم الآية</p><div class="step-grid"><button id="star-heard" class="btn step" type="button" disabled><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>سمعت</span></button><button id="star-repeat" class="btn step" type="button" aria-pressed="false"><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>ردّدت</span></button><button id="star-mark" class="btn step" type="button" aria-pressed="false"><i aria-hidden="true"><span class="glyph">☆</span><svg class="kstar" viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M12.00 4.00 L14.29 9.84 L20.56 10.22 L15.71 14.21 L17.29 20.28 L12.00 16.90 L6.71 20.28 L8.29 14.21 L3.44 10.22 L9.71 9.84 Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sp" d="M19.60 0.20 Q20.55 2.65 23.00 3.60 Q20.55 4.55 19.60 7.00 Q18.65 4.55 16.20 3.60 Q18.65 2.65 19.60 0.20 Z" fill="#e8ddff" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></i><span>حفظت</span></button></div><p class="note step-help">نجمة «سمعت» بتنور بعد التلاوة. علّم على «ردّدت» و«حفظت» لما تخلص.</p></section>
+<div class="share-nudge" id="share-nudge" role="status" aria-live="polite" hidden>
+  <div class="share-nudge-txt">
+    <b>ابعت اللينك لحد تحب أجره يجي معاك</b>
+    <span id="share-nudge-sub" hidden></span>
+  </div>
+  <button class="share-nudge-send" id="share-nudge-send" type="button">ابعت</button>
+  <button class="share-nudge-x" id="share-nudge-x" type="button" aria-label="إغلاق">×</button>
+</div>
 <div class="nav"><button id="prev" class="btn">→ الآية السابقة</button><button id="next" class="btn">الآية التالية ←</button></div>
 <section class="tafsir" aria-label="التفسير"><button id="tafsir-toggle" class="btn tafsir-toggle" type="button" aria-expanded="false" aria-controls="tafsir-panel">التفسير</button><div id="tafsir-panel" class="tafsir-panel" hidden><p id="tafsir-text" aria-live="polite"></p><p class="tafsir-src"><select id="tafsir-pick" aria-label="اختيار التفسير" hidden></select> <span id="tafsir-source"></span></p></div></section><div class="controls"><div class="controlrow"><button id="play" class="btn primary">▶ اسمع الآية</button><div class="repeat"><label for="repeat">تكرار</label><select id="repeat" aria-label="عدد مرات التكرار"><option value="1">١</option><option value="3">٣</option><option value="5">٥</option></select></div></div><p class="state" id="audio-state" role="status"></p><button id="mark" class="btn mark" aria-pressed="false">حفظت الآية</button></div>
 <section class="sleep-block" aria-labelledby="sleep-title"><div class="sleep-row"><div><h2 class="sleep-title" id="sleep-title">اسمع ونام</h2><p class="sleep-note">تشغيل السورة المختارة من أول آية لآخر آية.</p></div><button id="sleep" class="btn" type="button" aria-pressed="false">شغّل السورة</button></div><p id="sleep-status" class="state" role="status"></p></section>
@@ -1988,14 +1995,7 @@ document.addEventListener('keydown',function(ev){
 })();
 </script>
 
-<div class="share-nudge" id="share-nudge" role="status" aria-live="polite" hidden>
-  <div class="share-nudge-txt">
-    <b>ابعت اللينك لحد تحب أجره يجي معاك</b>
-    <span id="share-nudge-sub" hidden></span>
-  </div>
-  <button class="share-nudge-send" id="share-nudge-send" type="button">ابعت</button>
-  <button class="share-nudge-x" id="share-nudge-x" type="button" aria-label="إغلاق">×</button>
-</div>
+
 <script>
 /* منبّه المشاركة: يظهر لما الطفل يخلص هدف اليوم أو سورة أو ختمة، ويشجّعه يبعت اللينك. */
 (function(){
