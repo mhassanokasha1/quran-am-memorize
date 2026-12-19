@@ -1421,7 +1421,7 @@ if(!current().a)openSurah(sid,ai);
   window.updateChallenge=function(){
     var card=el('ch-card'); if(!card) return;
     var st=load(), wk=weekId();
-    if(st.week!==wk){ st={week:wk,base:doneCount(),medals:st.medals||[]}; save(st); }
+    if(st.week!==wk||!localStorage.getItem(KEY)){ st={week:wk,base:doneCount(),medals:st.medals||[]}; save(st); }
     var progress=Math.max(0,doneCount()-st.base);
     var done=progress>=TARGET;
     if(done&&st.medals.indexOf(wk)<0){ st.medals.push(wk); save(st); }
