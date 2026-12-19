@@ -2390,7 +2390,7 @@ document.addEventListener('keydown',function(ev){
 
     if(data.n)put(K_NAME,data.n);
 
-    status('ات restored: '+(restored?restored+' آية جديدة، ':'')+'الإجمالي '+cur.size+' آية'+(data.n?' · الاسم: '+data.n:'')+'. الصفحة هتتحدّث.');
+    status('تمت الاستعادة: '+(restored?'ضافت '+restored+' آية، ':'')+'الإجمالي '+cur.size+' آية'+(data.n?' · الاسم: '+data.n:'')+'. الصفحة هتتحدّث.');
     setTimeout(function(){try{location.reload()}catch(e){}},1200);
   }
 
