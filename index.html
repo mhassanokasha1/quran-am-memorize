@@ -2711,6 +2711,7 @@ document.addEventListener('keydown',function(ev){
     list.textContent='';
     lines.forEach(function(t){var li=document.createElement('li');li.textContent=t;list.append(li)});
     if(sub)sub.textContent='الإصدار '+VERSION;
+    try{localStorage.setItem(SEEN,VERSION)}catch(e){}
     box.hidden=false;
     var ok=document.getElementById('wn-ok');
     if(ok)ok.onclick=function(){box.hidden=true};
