@@ -1,8 +1,13 @@
-const CACHE = 'noor-quran-v26-03';
+const CACHE = 'noor-quran-v28';
 const CORE = ['./', './index.html', './kfgqpc-hafs-3.0.woff', './tafsir.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // no skipWaiting here: a new version waits until the page asks for it
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+});
+
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
